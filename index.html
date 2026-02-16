@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบประเมินความพึงพอใจ</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Sarabun', sans-serif; }
+    .rating-btn { transition: all 0.2s ease; }
+    .rating-btn:hover { transform: scale(1.1); }
+    .rating-btn.selected { transform: scale(1.15); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4); }
+    .section-card { animation: fadeInUp 0.5s ease forwards; opacity: 0; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section-card:nth-child(1) { animation-delay: 0.05s; }
+    .section-card:nth-child(2) { animation-delay: 0.1s; }
+    .section-card:nth-child(3) { animation-delay: 0.15s; }
+    .section-card:nth-child(4) { animation-delay: 0.2s; }
+    .section-card:nth-child(5) { animation-delay: 0.25s; }
+    .section-card:nth-child(6) { animation-delay: 0.3s; }
+    .section-card:nth-child(7) { animation-delay: 0.35s; }
+  </style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-teal-50 via-emerald-50 to-cyan-50">
+  <div id="app-container" class="h-full w-full overflow-auto">
+   <!-- Main Form View -->
+   <div id="form-view" class="min-h-full py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+     <!-- Header -->
+     <div class="text-center mb-8">
+      <!-- Logo Section -->
+      <div class="flex items-center justify-center mb-6">
+       <img src="https://img2.pic.in.th/PCC53b95442d103d70e.png" alt="Logo" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Logo unavailable';" class="h-32 w-auto">
+      </div>
+      <!-- Project Title -->
+      <p id="project-title" class="text-xl font-semibold text-teal-800 mb-4 leading-relaxed">
+        โครงการฝึกอบรมการดูแลผู้ป่วยแบบประคับประคองขั้นพื้นฐาน<br>
+        สำหรับพยาบาลประจำหอผู้ป่วย (หลักสูตร 5 วัน)
+      </p>
+      <!-- Main Title -->
+      <h1 id="main-title" class="text-4xl font-bold text-teal-800 mb-4">แบบประเมินความพึงพอใจ</h1>
+      <!-- Event Details -->
+      <p id="event-date" class="text-base text-teal-700 font-medium">
+        วันที่ 23 - 27 กุมภาพันธ์ พ.ศ. 2569<br>
+        ณ ห้องประชุมสวนหม่อน โรงพยาบาลมหาราชนครราชสีมา
+      </p>
+     </div>
+
+     <!-- Rating Scale Legend -->
+     <div class="bg-white rounded-2xl shadow-md p-4 mb-6 border border-teal-100">
+      <p class="text-center text-sm text-gray-600 mb-3 font-medium">เกณฑ์การให้คะแนน</p>
+      <div class="flex flex-wrap justify-center gap-2 md:gap-4 text-xs md:text-sm">
+        <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full">1 = น้อยที่สุด</span>
+        <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full">2 = น้อย</span>
+        <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full">3 = ปานกลาง</span>
+        <span class="px-3 py-1 bg-lime-100 text-lime-700 rounded-full">4 = มาก</span>
+        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full">5 = มากที่สุด</span>
+      </div>
+     </div>
+
+     <form id="survey-form">
+      <!-- Section 1: ข้อมูลส่วนตัว -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-teal-500 rounded-xl flex items-center justify-center text-white font-bold shadow">1</div>
+        <h2 class="text-xl font-semibold text-teal-800">ข้อมูลส่วนตัว</h2>
+       </div>
+       <div class="space-y-4 md:grid md:grid-cols-2 md:gap-6">
+        <!-- เพศ -->
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">1. เพศ</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="gender" value="ชาย" class="w-4 h-4">
+              <span class="text-gray-700">ชาย</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="gender" value="หญิง" class="w-4 h-4">
+              <span class="text-gray-700">หญิง</span>
+            </label>
+          </div>
+        </div>
+        <!-- อายุ -->
+        <div>
+          <label for="age" class="block text-gray-700 font-medium mb-2">2. อายุ</label>
+          <div class="flex items-center gap-2">
+            <input type="number" id="age" min="1" max="120" placeholder="ระบุ" class="flex-1 px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-teal-400 focus:ring-2 focus:ring-teal-100 outline-none">
+            <span class="text-gray-700 font-medium">ปี</span>
+          </div>
+        </div>
+        <!-- ระดับการศึกษา -->
+        <div class="md:col-span-2">
+          <label for="education" class="block text-gray-700 font-medium mb-2">3. ระดับการศึกษาสูงสุด</label>
+          <select id="education" class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-teal-400 focus:ring-2 focus:ring-teal-100 outline-none">
+            <option value="">-- เลือกระดับการศึกษา --</option>
+            <option value="ปริญญาตรี">ปริญญาตรี หรือเทียบเท่า</option>
+            <option value="ปริญญาโท">ปริญญาโท</option>
+            <option value="ปริญญาเอก">ปริญญาเอก</option>
+            <option value="อื่นๆ">อื่นๆ ระบุ</option>
+          </select>
+          <input type="text" id="education-other" placeholder="ระบุระดับการศึกษา" class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg mt-2 focus:border-teal-400 focus:ring-2 focus:ring-teal-100 outline-none hidden">
+        </div>
+       </div>
+      </div>
+
+      <!-- Section 2: หลักสูตร/เนื้อหาการอบรม -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white font-bold shadow">2</div>
+        <h2 class="text-xl font-semibold text-teal-800">หลักสูตร/เนื้อหาการอบรม</h2>
+       </div>
+       <div class="space-y-6">
+        <div class="question-item" data-question="section5_1">
+         <p class="text-gray-700 mb-3 font-medium">2.1 ท่านมีความรู้ความเข้าใจในหัวข้ออบรมนี้ (ก่อนอบรม)</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section5_2">
+         <p class="text-gray-700 mb-3 font-medium">2.2 ท่านมีความรู้ความเข้าใจในหัวข้ออบรมนี้ (หลังอบรม)</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section5_3">
+         <p class="text-gray-700 mb-3 font-medium">2.3 ท่านได้รับความรู้เพิ่มเติมจากการอบรม</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section5_4">
+         <p class="text-gray-700 mb-3 font-medium">2.4 ประโยชน์ต่อการนำไปใช้ในการปฏิบัติงาน</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section5_5">
+         <p class="text-gray-700 mb-3 font-medium">2.5 เนื้อหาการอบรมมีความเหมาะสม</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section5_6">
+         <p class="text-gray-700 mb-3 font-medium">2.6 รูปแบบและวิธีการอบรมมีความเหมาะสม</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section5_7">
+         <p class="text-gray-700 mb-3 font-medium">2.7 เอกสารประกอบการอบรมมีความเหมาะสม</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Section 3: วิทยากร -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-cyan-500 rounded-xl flex items-center justify-center text-white font-bold shadow">3</div>
+        <h2 class="text-xl font-semibold text-teal-800">วิทยากร (ภาพรวม)</h2>
+       </div>
+       <div class="space-y-6">
+        <div class="question-item" data-question="section6_1">
+         <p class="text-gray-700 mb-3 font-medium">3.1 ความเหมาะสมของวิทยากร</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section6_2">
+         <p class="text-gray-700 mb-3 font-medium">3.2 การใช้เทคนิค การนำเสนอ และการถ่ายทอดความรู้ของวิทยากร</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section6_3">
+         <p class="text-gray-700 mb-3 font-medium">3.3 วิทยากรตอบปัญหาและซักถามได้ตรงประเด็น</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Section 4: องค์ประกอบและสภาพแวดล้อม -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-violet-500 rounded-xl flex items-center justify-center text-white font-bold shadow">4</div>
+        <h2 class="text-xl font-semibold text-teal-800">องค์ประกอบและสภาพแวดล้อม</h2>
+       </div>
+       <div class="space-y-6">
+        <div class="question-item" data-question="section7_1">
+         <p class="text-gray-700 mb-3 font-medium">4.1 สถานที่อบรมมีความเหมาะสม</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section7_2">
+         <p class="text-gray-700 mb-3 font-medium">4.2 ระยะเวลาของการฝึกอบรมมีความเหมาะสม</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section7_3">
+         <p class="text-gray-700 mb-3 font-medium">4.3 การให้บริการ/ประสานงานของผู้จัดอบรม</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+        <div class="question-item" data-question="section7_4">
+         <p class="text-gray-700 mb-3 font-medium">4.4 อาหารกลางวันและของว่าง</p>
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Section 5: ความพึงพอใจในภาพรวม (1-10) -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center text-white font-bold shadow">5</div>
+        <h2 class="text-xl font-semibold text-teal-800">ความพึงพอใจในภาพรวม</h2>
+       </div>
+       <div>
+        <p class="text-gray-700 mb-4 font-medium">5. ความพึงพอใจในภาพรวมต่อการอบรม (1-10 คะแนน)</p>
+        <div class="flex flex-wrap justify-center gap-2">
+         <div class="grid grid-cols-5 gap-2 w-full max-w-md">
+          <div class="text-center text-xs text-gray-500">10</div>
+          <div class="text-center text-xs text-gray-500">9</div>
+          <div class="text-center text-xs text-gray-500">8</div>
+          <div class="text-center text-xs text-gray-500">7</div>
+          <div class="text-center text-xs text-gray-500">6</div>
+         </div>
+         <div id="score-buttons-1" class="grid grid-cols-5 gap-2 w-full max-w-md"></div>
+         <div class="grid grid-cols-5 gap-2 w-full max-w-md mt-1">
+          <div class="text-center text-xs text-gray-500">5</div>
+          <div class="text-center text-xs text-gray-500">4</div>
+          <div class="text-center text-xs text-gray-500">3</div>
+          <div class="text-center text-xs text-gray-500">2</div>
+          <div class="text-center text-xs text-gray-500">1</div>
+         </div>
+         <div id="score-buttons-2" class="grid grid-cols-5 gap-2 w-full max-w-md"></div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Section 6: คุ้มค่า/ไม่คุ้มค่า -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-pink-500 rounded-xl flex items-center justify-center text-white font-bold shadow">6</div>
+        <h2 class="text-xl font-semibold text-teal-800">ความคุ้มค่า</h2>
+       </div>
+       <div>
+        <p class="text-gray-700 mb-4 font-medium">6. โดยสรุป ท่านคิดว่าการอบรมครั้งนี้มีความคุ้มค่าหรือไม่</p>
+        <div class="flex gap-4">
+          <label class="flex items-center gap-3 cursor-pointer p-3 border-2 border-gray-200 rounded-lg hover:border-teal-400 hover:bg-teal-50 transition">
+            <input type="radio" name="section9-value" value="คุ้มค่า" class="w-4 h-4">
+            <span class="text-gray-700 font-medium">คุ้มค่า</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer p-3 border-2 border-gray-200 rounded-lg hover:border-red-400 hover:bg-red-50 transition">
+            <input type="radio" name="section9-value" value="ไม่คุ้มค่า" class="w-4 h-4">
+            <span class="text-gray-700 font-medium">ไม่คุ้มค่า</span>
+          </label>
+        </div>
+       </div>
+      </div>
+
+      <!-- Section 7: สามารถนำไปใช้ได้ระดับใด -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center text-white font-bold shadow">7</div>
+        <h2 class="text-xl font-semibold text-teal-800">การนำไปใช้ประโยชน์</h2>
+       </div>
+       <div>
+        <p class="text-gray-700 mb-4 font-medium">7. โดยสรุปหลังการอบรม ท่านคิดว่าท่านสามารถนำความรู้จากการอบรมครั้งนี้ไปใช้ในการดูแลผู้ป่วยแบบประคับประคองได้ระดับใด</p>
+        <div class="question-item" data-question="section10_apply" style="opacity: 1;">
+         <div class="flex justify-center gap-2 md:gap-3"></div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Section 8: สิ่งที่ประทับใจ -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-rose-500 rounded-xl flex items-center justify-center text-white font-bold shadow">8</div>
+        <h2 class="text-xl font-semibold text-teal-800">สิ่งที่ประทับใจ</h2>
+       </div>
+       <div>
+        <label for="impressed" class="block text-gray-700 font-medium mb-2">8. สิ่งที่ท่านประทับใจในการอบรมครั้งนี้</label>
+        <textarea id="impressed" rows="3" placeholder="ระบุสิ่งที่ประทับใจ..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-400 focus:ring-2 focus:ring-teal-100 outline-none transition-all resize-none text-gray-700 placeholder-gray-400"></textarea>
+       </div>
+      </div>
+
+      <!-- Section 9: ข้อเสนอแนะ -->
+      <div class="section-card bg-white rounded-2xl shadow-md p-6 mb-6 border border-teal-100">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center text-white font-bold shadow">9</div>
+        <h2 class="text-xl font-semibold text-teal-800">ข้อเสนอแนะ</h2>
+       </div>
+       <div>
+        <label for="suggestions" class="block text-gray-700 font-medium mb-2">9. ข้อเสนอแนะ</label>
+        <textarea id="suggestions" rows="4" placeholder="ระบุข้อเสนอแนะหรือความคิดเห็นเพิ่มเติม..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-teal-400 focus:ring-2 focus:ring-teal-100 outline-none transition-all resize-none text-gray-700 placeholder-gray-400"></textarea>
+       </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center mb-8">
+        <button type="submit" id="submit-btn" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-500 to-emerald-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl hover:from-teal-600 hover:to-emerald-600 transition-all transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>ส่งแบบประเมิน</span>
+        </button>
+      </div>
+
+      <!-- Validation Message -->
+      <p id="validation-msg" class="text-center text-red-500 mb-4 hidden font-medium"></p>
+     </form>
+    </div>
+   </div>
+
+   <!-- Success View -->
+   <div id="success-view" class="hidden min-h-full flex items-center justify-center py-8 px-4">
+    <div class="text-center max-w-md">
+     <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full mb-6 shadow-xl animate-bounce">
+      <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+      </svg>
+     </div>
+     <h2 class="text-3xl font-bold text-teal-800 mb-3">ขอบคุณสำหรับการประเมิน</h2>
+     <p class="text-gray-600 mb-6 text-lg">
+       ความคิดเห็นของท่านมีคุณค่าอย่างยิ่ง<br>
+       และจะนำไปพัฒนาการจัดอบรมในครั้งต่อไป
+     </p>
+     <button onclick="resetForm()" class="px-8 py-3 bg-white border-2 border-teal-500 text-teal-600 font-medium rounded-xl hover:bg-teal-50 transition-all">
+       ทำแบบประเมินอีกครั้ง
+     </button>
+    </div>
+   </div>
+  </div>
+
+  <script>
+    // Google Apps Script URL
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyS7JYuLLcV3kg0zH0esZndjQpmClEfV-wOeg4J9reA3UdIFA9fLSSDKJF6xszr0fo1/exec';
+
+    const ratings = {};
+
+    const ratingColors = {
+      1: { bg: 'bg-red-500', hover: 'hover:bg-red-600', text: 'text-white' },
+      2: { bg: 'bg-orange-500', hover: 'hover:bg-orange-600', text: 'text-white' },
+      3: { bg: 'bg-yellow-500', hover: 'hover:bg-yellow-600', text: 'text-white' },
+      4: { bg: 'bg-lime-500', hover: 'hover:bg-lime-600', text: 'text-white' },
+      5: { bg: 'bg-green-500', hover: 'hover:bg-green-600', text: 'text-white' }
+    };
+
+    function initRatingButtons() {
+      document.querySelectorAll('.question-item').forEach(item => {
+        const questionKey = item.dataset.question;
+        const container = item.querySelector('.flex');
+        container.innerHTML = '';
+        
+        for (let i = 1; i <= 5; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `rating-btn w-10 h-10 md:w-12 md:h-12 rounded-full ${ratingColors[i].bg} ${ratingColors[i].hover} ${ratingColors[i].text} font-bold text-lg shadow-md`;
+          btn.textContent = i;
+          btn.onclick = (e) => { e.preventDefault(); selectRating(questionKey, i, btn); };
+          container.appendChild(btn);
+        }
+      });
+    }
+
+    function initScoreButtons() {
+      const container1 = document.getElementById('score-buttons-1');
+      const container2 = document.getElementById('score-buttons-2');
+      
+      container1.innerHTML = '';
+      container2.innerHTML = '';
+
+      for (let i = 10; i >= 6; i--) {
+        const btn = createScoreButton(i);
+        container1.appendChild(btn);
+      }
+      
+      for (let i = 5; i >= 1; i--) {
+        const btn = createScoreButton(i);
+        container2.appendChild(btn);
+      }
+    }
+
+    function createScoreButton(score) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = score;
+      btn.className = `w-full py-2 rounded-lg font-bold border-2 border-gray-300 hover:border-teal-500 transition`;
+      btn.onclick = (e) => { e.preventDefault(); selectScore(score, btn); };
+      return btn;
+    }
+
+    function selectScore(score, btn) {
+      ratings['section8_score'] = score;
+      document.querySelectorAll('#score-buttons-1 button, #score-buttons-2 button').forEach(b => {
+        b.classList.remove('bg-teal-500', 'text-white', 'border-teal-500');
+        b.classList.add('border-gray-300');
+      });
+      btn.classList.add('bg-teal-500', 'text-white', 'border-teal-500');
+      document.getElementById('validation-msg').classList.add('hidden');
+    }
+
+    function selectRating(questionKey, value, btn) {
+      ratings[questionKey] = value;
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.rating-btn').forEach(b => {
+        b.classList.remove('selected', 'ring-2', 'ring-offset-2');
+      });
+      btn.classList.add('selected', 'ring-2', 'ring-offset-2');
+      document.getElementById('validation-msg').classList.add('hidden');
+    }
+
+    function validateForm() {
+      const requiredRatings = [
+        'section5_1', 'section5_2', 'section5_3', 'section5_4', 'section5_5', 'section5_6', 'section5_7',
+        'section6_1', 'section6_2', 'section6_3',
+        'section7_1', 'section7_2', 'section7_3', 'section7_4',
+        'section8_score', 'section10_apply'
+      ];
+
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const age = document.getElementById('age').value;
+      const education = document.getElementById('education').value;
+      const section9 = document.querySelector('input[name="section9-value"]:checked');
+
+      const allRatingsComplete = requiredRatings.every(q => ratings[q] !== undefined);
+      const personalInfoComplete = gender && age && education && section9;
+
+      if (!personalInfoComplete) {
+        document.getElementById('validation-msg').textContent = 'กรุณากรอกข้อมูลส่วนตัวให้ครบถ้วน';
+        return false;
+      }
+
+      if (!allRatingsComplete) {
+        document.getElementById('validation-msg').textContent = 'กรุณาตอบคำถามให้ครบทุกข้อ';
+        return false;
+      }
+
+      return true;
+    }
+
+    async function submitForm(e) {
+      e.preventDefault();
+
+      if (!validateForm()) {
+        document.getElementById('validation-msg').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>กำลังบันทึก...</span>
+      `;
+
+      const educationValue = document.getElementById('education').value;
+      const educationOther = educationValue === 'อื่นๆ' ? document.getElementById('education-other').value : '';
+
+      const formData = {
+        submitted_at: new Date().toISOString(),
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        age: parseInt(document.getElementById('age').value),
+        education_level: educationValue,
+        education_other: educationOther,
+        ...ratings,
+        section9_value: document.querySelector('input[name="section9-value"]:checked').value,
+        section11_impressed: document.getElementById('impressed').value || '',
+        section12_suggestions: document.getElementById('suggestions').value || ''
+      };
+
+      try {
+        console.log('Sending data:', formData);
+        
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Important for Google Apps Script
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        // With no-cors, we can't read the response, but if no error is thrown, assume success
+        console.log('Data sent successfully');
+        document.getElementById('form-view').classList.add('hidden');
+        document.getElementById('success-view').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('validation-msg').textContent = 'เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง';
+        document.getElementById('validation-msg').classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>ส่งแบบประเมิน</span>
+        `;
+      }
+    }
+
+    function resetForm() {
+      Object.keys(ratings).forEach(key => delete ratings[key]);
+      document.getElementById('survey-form').reset();
+      document.getElementById('education-other').classList.add('hidden');
+      document.querySelectorAll('.rating-btn, #score-buttons-1 button, #score-buttons-2 button').forEach(btn => {
+        btn.classList.remove('selected', 'ring-2', 'ring-offset-2', 'bg-teal-500', 'text-white', 'border-teal-500');
+      });
+      document.getElementById('validation-msg').classList.add('hidden');
+      document.getElementById('success-view').classList.add('hidden');
+      document.getElementById('form-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Handle education dropdown change
+    document.getElementById('education').addEventListener('change', (e) => {
+      const otherInput = document.getElementById('education-other');
+      if (e.target.value === 'อื่นๆ') {
+        otherInput.classList.remove('hidden');
+      } else {
+        otherInput.classList.add('hidden');
+        otherInput.value = '';
+      }
+    });
+
+    // Initialize on page load
+    function init() {
+      initRatingButtons();
+      initScoreButtons();
+      document.getElementById('survey-form').addEventListener('submit', submitForm);
+      console.log('Form initialized. Script URL:', SCRIPT_URL);
+    }
+
+    // Run initialization when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+ </body>
+</html>
